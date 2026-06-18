@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "id": "com.myagentbuilder.cpp.expertselector",
+  "title": "C++ Expert Selector",
+  "description": "Suggest the next expert role to involve based on the Technical Design Document (TDD). Primarily targets C++ projects.",
+  "host": "vse2026",
+  "entry": "Tools/CppExpertSkill/CppExpertSkillRunner.cs::CppExpertSkillRunner::Execute",
+  "triggers": [
+    {
+      "type": "command",
+      "id": "Cpp.SuggestNextExpert",
+      "title": "Cpp: Suggest Next Expert",
+      "when": "editorTextFocus || solutionOpen"
+    }
+  ]
+}

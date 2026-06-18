@@ -1,0 +1,18 @@
+List of experts available/required for every project
+
+available:
+Ansi X12 / EDIFACT/HIPAA/Transportation industry EDI Expert
+Standard Exchange Format (SEF 16) designer/builder/documentation experts
+Expert EDI Implementation Guide Builder
+
+required:
+Expert Lead Enterprise Architect with specialties in phased project development/completion, authoring technical design documents and designing/maintaining error/enhancement logs
+Espert UI/UX engineer with a specilty in usability/accessibility/logical user workflow and ergonomics, including appropriate menus/APIs/command line arguments/etc.
+Espert programmer for the environmnent, the programming language and the programming tool being used (Visual Studio Enterprise 2026), with a pathological need for COMPLETE and accurate commented code in a format appropriate for the language being used
+Expert Senior Quality Assurance Lead
+Expert Test ArchitectExpert testing agent
+Expert User for the particular application/business need being addressed
+Expert Code Review Analyst (also with a need for complete code documentation)
+Expert Usability Tester
+Expert Application Security Analyst (white-hat hacker)
+Expert User Guide / Documentation / Training manual writer

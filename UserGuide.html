@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MyAgentBuilder — User Guide</title>
+<style>
+  /* ── Page / Print ── */
+  @page {
+    size: letter;
+    margin: 0.85in 0.85in 0.85in 0.85in;
+    @bottom-center { content: counter(page) " of " counter(pages); font-size: 9pt; color: #666; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: #1a1a2e;
+    background: #fff;
+    margin: 0 auto;
+    max-width: 800px;
+    padding: 24px 28px;
+  }
+
+  /* ── Headings ── */
+  h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #0d1b4e;
+    border-bottom: 3px solid #0d1b4e;
+    padding-bottom: 8px;
+    margin: 0 0 18px 0;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #ffffff;
+    background: #1a5276;
+    padding: 6px 12px;
+    margin: 32px 0 10px 0;
+    page-break-after: avoid;
+    border-radius: 2px;
+  }
+  h3 {
+    font-size: 11.5pt;
+    font-weight: 600;
+    color: #154360;
+    border-bottom: 1px dotted #7fb3d3;
+    padding-bottom: 3px;
+    margin: 22px 0 8px 0;
+    page-break-after: avoid;
+  }
+
+  /* ── Cover meta ── */
+  .cover-meta {
+    background: #eaf2fb;
+    border-left: 4px solid #2980b9;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    font-size: 10pt;
+    border-radius: 0 3px 3px 0;
+  }
+  .cover-meta p { margin: 2px 0; }
+
+  /* ── HR ── */
+  hr { border: none; border-top: 1px solid #c0cfe0; margin: 18px 0; }
+
+  /* ── Paragraphs ── */
+  p { margin: 0 0 9px 0; }
+
+  /* ── Lists ── */
+  ul, ol { margin: 4px 0 10px 0; padding-left: 24px; }
+  li { margin-bottom: 4px; }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.8pt;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+  }
+  thead tr { background: #1a5276; color: #fff; }
+  thead th { padding: 6px 10px; text-align: left; }
+  tbody tr:nth-child(odd)  { background: #f4f8fb; }
+  tbody tr:nth-child(even) { background: #ffffff; }
+  tbody td { padding: 5px 10px; border-bottom: 1px solid #d5e6f2; }
+
+  /* ── Blockquote ── */
+  blockquote {
+    margin: 10px 0 10px 0;
+    padding: 8px 14px;
+    background: #fef9e7;
+    border-left: 4px solid #f39c12;
+    border-radius: 0 3px 3px 0;
+    font-style: italic;
+  }
+  blockquote p { margin: 0; }
+
+  /* ── Code ── */
+  pre {
+    background: #1e2533;
+    color: #cdd3de;
+    padding: 12px 15px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    line-height: 1.45;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+    white-space: pre;
+  }
+  code {
+    background: #e8edf4;
+    color: #1a3a5c;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+  }
+  pre code { background: none; color: inherit; padding: 0; border-radius: 0; }
+
+  /* ── Table of Contents ── */
+  .toc { background: #f4f8fb; border: 1px solid #c8dff0; border-radius: 4px; padding: 14px 20px; margin-bottom: 24px; }
+  .toc h2 { font-size: 12pt; background: none; color: #1a5276; padding: 0; margin: 0 0 8px 0; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc li { margin-bottom: 3px; }
+  .toc a { color: #1a5276; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* ── Status badge row ── */
+  .status-green  { background: #e8f5e9; padding: 1px 6px; border-radius: 3px; font-weight: 600; }
+  .status-blue   { background: #e3f2fd; padding: 1px 6px; border-radius: 3px; font-weight: 600; }
+  .status-gray   { background: #eeeeee; padding: 1px 6px; border-radius: 3px; color: #777; }
+
+  /* ── Footer ── */
+  .doc-footer {
+    margin-top: 40px;
+    border-top: 1px solid #c0cfe0;
+    padding-top: 8px;
+    font-size: 9pt;
+    color: #888;
+    text-align: center;
+  }
+
+  /* ── Print overrides ── */
+  @media print {
+    body { padding: 0; }
+    h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    thead tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    pre { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .toc { page-break-after: always; }
+    h2 { page-break-before: auto; }
+  }
+</style>
+</head>
+<body>
+
+<h1>MyAgentBuilder &mdash; User Guide</h1>
+
+<div class="cover-meta">
+  <p><strong>Version:</strong> 1.0</p>
+  <p><strong>Platform:</strong> Windows 10/11, .NET 8, Visual Studio Enterprise 2022/2026</p>
+  <p><strong>AI Backend:</strong> Anthropic Claude (claude-sonnet-4-6)</p>
+</div>
+
+<hr/>
+
+<!-- ═══════════════════  TABLE OF CONTENTS  ═══════════════════ -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#s1">What MyAgentBuilder Does</a></li>
+    <li><a href="#s2">Prerequisites</a></li>
+    <li><a href="#s3">Getting Your Anthropic API Key</a></li>
+    <li><a href="#s4">Building and Running</a></li>
+    <li><a href="#s5">Interface Overview</a></li>
+    <li><a href="#s6">Left Panel &mdash; Configuration</a></li>
+    <li><a href="#s7">Right Panel &mdash; Output Tabs</a></li>
+    <li><a href="#s8">Running a Workflow &mdash; Step by Step</a></li>
+    <li><a href="#s9">The Six-Step Workflow Explained</a></li>
+    <li><a href="#s10">Expert Lifecycle</a></li>
+    <li><a href="#s11">Saving Your Work</a></li>
+    <li><a href="#s12">Scaffold Project and AI Config Files</a></li>
+    <li><a href="#s13">Using AI Config Files in Other Tools</a></li>
+    <li><a href="#s14">Tips for Better Results</a></li>
+    <li><a href="#s15">Keyboard Shortcuts</a></li>
+    <li><a href="#s16">Troubleshooting</a></li>
+  </ol>
+</div>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 1  ═══════════════════ -->
+<h2 id="s1">1. What MyAgentBuilder Does</h2>
+
+<p>MyAgentBuilder is a Windows desktop application that assembles a <strong>professional AI development team</strong> and runs them through a complete SDLC workflow to bootstrap any new software project. You describe what you want to build; the team produces:</p>
+<ul>
+  <li>A UI/UX architecture specification</li>
+  <li>A phased development roadmap</li>
+  <li>An executive summary</li>
+  <li>A Technical Design Document (TDD)</li>
+  <li>Production-quality source code in your chosen language</li>
+  <li>A security audit with remediation</li>
+  <li>An end-user guide</li>
+</ul>
+<p>All output is viewable in dedicated tabs and can be exported into a full project scaffold that includes AI configuration files for Claude Code, GitHub Copilot, ChatGPT, Gemini, and any other AI tool &mdash; so the professional team context persists across every future session on that project.</p>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 2  ═══════════════════ -->
+<h2 id="s2">2. Prerequisites</h2>
+
+<table>
+  <thead><tr><th>Requirement</th><th>Minimum Version</th></tr></thead>
+  <tbody>
+    <tr><td>Windows</td><td>10 (64-bit) or 11</td></tr>
+    <tr><td>.NET SDK</td><td>8.0</td></tr>
+    <tr><td>Visual Studio</td><td>2022 or 2026 (any edition; Enterprise recommended)</td></tr>
+    <tr><td>Anthropic API Key</td><td>Active account at console.anthropic.com</td></tr>
+    <tr><td>Internet connection</td><td>Required during workflow (API calls to api.anthropic.com)</td></tr>
+  </tbody>
+</table>
+
+<p>NuGet packages restore automatically on build. No additional installation is required.</p>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 3  ═══════════════════ -->
+<h2 id="s3">3. Getting Your Anthropic API Key</h2>
+
+<ol>
+  <li>Open a browser and go to <strong>console.anthropic.com</strong></li>
+  <li>Sign in or create an account</li>
+  <li>In the left sidebar, click <strong>API Keys</strong></li>
+  <li>Click <strong>Create Key</strong>, give it a name (e.g., <code>MyAgentBuilder</code>), and copy it</li>
+  <li>Store it somewhere safe &mdash; you will paste it into the app each session</li>
+</ol>
+
+<blockquote>
+  <p><strong>Security note:</strong> Your API key is never stored to disk by this application. It is held in memory for the duration of the session only and sent directly to <code>api.anthropic.com</code> over HTTPS. If you prefer not to paste it each time, see the <em>Pre-filling the key from an environment variable</em> tip in the Troubleshooting section.</p>
+</blockquote>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 4  ═══════════════════ -->
+<h2 id="s4">4. Building and Running</h2>
+
+<h3>From Visual Studio</h3>
+<ol>
+  <li>Open <code>MyAgentBuilder.slnx</code> in Visual Studio</li>
+  <li>Select <strong>Build &rarr; Build Solution</strong> (or press <code>Ctrl+Shift+B</code>)</li>
+  <li>Press <code>F5</code> to run with debugger, or <code>Ctrl+F5</code> to run without</li>
+</ol>
+
+<h3>From the Command Line</h3>
+<pre>cd "C:\Users\harol\VSE Projects\MyAgentBuilder"
+dotnet build
+dotnet run</pre>
+
+<p>The application opens centered on your primary monitor at 1220 &times; 720 pixels (resizable, minimum 880 &times; 600).</p>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 5  ═══════════════════ -->
+<h2 id="s5">5. Interface Overview</h2>
+
+<p>The window is split into two panels separated by a draggable divider.</p>
+
+<pre>┌─────────────────────────┬──────────────────────────────────────────────┐
+│  LEFT — Configuration   │  RIGHT — Output Tabs                         │
+│                         │  [ Team ][ Console ][ Code ][ Exec Summary ] │
+│  API Key                │  [ Roadmap ][ Design Doc ][ Security ]       │
+│  Project Name           │  [ User Guide ]                              │
+│  Project Goal           │                                              │
+│  Language               │  (tab content area)                          │
+│  Project Type           │                                              │
+│  Optional Experts       │                                              │
+│  ─────────────────────  │                                              │
+│  [ Launch ] [ Cancel ]  │                                              │
+│  [ Save Code ] [Scaffold│                                              │
+│  ████░░░░░  Progress    │                                              │
+│  Status: Idle           │                                              │
+└─────────────────────────┴──────────────────────────────────────────────┘</pre>
+
+<p>Drag the gray divider bar left or right to resize either panel.</p>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 6  ═══════════════════ -->
+<h2 id="s6">6. Left Panel &mdash; Configuration</h2>
+
+<p>All settings are in the left panel, which scrolls vertically if the window is short.</p>
+
+<h3>Anthropic API Key</h3>
+<p>Paste your <code>sk-ant-...</code> key here. The field masks the key by default.</p>
+<ul>
+  <li><strong>Show button</strong> &mdash; the toggle next to the field reveals the key as plain text. Clicking it again re-masks it.</li>
+</ul>
+<p>The key is validated when you click Launch. If the field is empty, the workflow will not start.</p>
+
+<h3>Project Name</h3>
+<p>A short identifier for this project, e.g. <code>InvoiceProcessor</code> or <code>CustomerPortal</code>.</p>
+<ul>
+  <li>Used as the folder name when scaffolding</li>
+  <li>Written into all AI configuration files</li>
+  <li>Appears in document headers</li>
+</ul>
+<p>If left blank, scaffold output defaults to <code>GeneratedProject</code>.</p>
+
+<h3>Project Goal</h3>
+<p>Write a clear description of what the application should do. This is the primary input that drives all six workflow steps.</p>
+<p><strong>Good example:</strong></p>
+<blockquote>
+  <p>A Windows desktop application for EDI transaction monitoring. It should receive X12 850 purchase orders, validate them against trading partner rules, display exceptions in a sortable grid, and allow manual approval or rejection with an audit trail.</p>
+</blockquote>
+<p><strong>Poor example:</strong></p>
+<blockquote><p>EDI app</p></blockquote>
+<p>The more specific the goal, the higher quality the output across all steps.</p>
+
+<h3>Development Language</h3>
+<p>Choose the primary language for code generation.</p>
+<table>
+  <thead><tr><th>Option</th><th>File Extension</th></tr></thead>
+  <tbody>
+    <tr><td>C++</td><td>.cpp</td></tr>
+    <tr><td>C#</td><td>.cs</td></tr>
+    <tr><td>C</td><td>.c</td></tr>
+    <tr><td>Python</td><td>.py</td></tr>
+    <tr><td>PowerShell</td><td>.ps1</td></tr>
+    <tr><td>JavaScript</td><td>.js</td></tr>
+    <tr><td>Java</td><td>.java</td></tr>
+    <tr><td>TypeScript</td><td>.ts</td></tr>
+    <tr><td>Go</td><td>.go</td></tr>
+    <tr><td>Rust</td><td>.rs</td></tr>
+  </tbody>
+</table>
+<p>This selection also influences the Principal Engineer's specialty and behavioral constraints, the .gitignore template, and the C# project file generation during scaffold.</p>
+
+<h3>Project Type</h3>
+<p>Affects UI architecture planning, engineer specialization, and scaffold output.</p>
+<table>
+  <thead><tr><th>Option</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td>Windows Desktop Application</td><td>WPF/.NET desktop focus; UX architect plans desktop-first layout</td></tr>
+    <tr><td>Console EXE</td><td>CLI UX focus; engineer targets terminal I/O</td></tr>
+    <tr><td>Dynamic Link Library (DLL)</td><td>Security engineer focuses on API fuzzing and ABI regression</td></tr>
+    <tr><td>Web Application</td><td>UX architect plans responsive/SPA patterns</td></tr>
+    <tr><td>REST API</td><td>API contract design emphasized in TDD</td></tr>
+    <tr><td>Script / Single File</td><td>Lightweight, minimal structure</td></tr>
+  </tbody>
+</table>
+
+<h3>Optional Domain Experts</h3>
+<p>Check any that are relevant to your project. These experts join the core team and contribute domain-specific knowledge to the roadmap, TDD, and code generation.</p>
+<table>
+  <thead><tr><th>Expert</th><th>When to use</th></tr></thead>
+  <tbody>
+    <tr><td>EDI Standards Expert</td><td>Projects involving ANSI X12 or EDIFACT interchange</td></tr>
+    <tr><td>SEF Data Specialist</td><td>Projects using Standard Exchange Format templates</td></tr>
+    <tr><td>BOTS EDI Mapping</td><td>Python BOTS engine configuration and mapping tables</td></tr>
+    <tr><td>QA Analyst</td><td>When formal test plans and acceptance criteria are required</td></tr>
+    <tr><td>DevOps / CI-CD Engineer</td><td>When the project needs pipeline, containerization, or deployment guidance</td></tr>
+    <tr><td>Database Architect</td><td>When schema design, indexing, or data migration are in scope</td></tr>
+  </tbody>
+</table>
+<p>Hover over any checkbox to see a tooltip describing the expert's specialty.</p>
+
+<h3>Launch and Cancel</h3>
+<ul>
+  <li><strong>Launch (Alt+L)</strong> &mdash; validates the API key, assembles the team, and starts the six-step workflow. The button is disabled while a workflow is running.</li>
+  <li><strong>Cancel (Alt+C)</strong> &mdash; sends a cancellation signal to the running workflow. The current AI call completes before the workflow stops; the app does not force-terminate mid-response.</li>
+</ul>
+
+<h3>Save Code</h3>
+<p>Saves the generated source code to a file you choose. Prompts a standard Save dialog pre-filled with the project name and the correct extension for the selected language. Available after a workflow completes.</p>
+
+<h3>Scaffold Project</h3>
+<p>Creates a complete project directory structure in a folder you choose. See <a href="#s12">Section 12</a> for the full list of files generated.</p>
+
+<h3>Progress Bar and Status</h3>
+<ul>
+  <li>The progress bar fills from 0% to 100% as workflow steps complete</li>
+  <li>The status label shows the current step description</li>
+  <li>Both reset to idle when the workflow finishes or is cancelled</li>
+</ul>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 7  ═══════════════════ -->
+<h2 id="s7">7. Right Panel &mdash; Output Tabs</h2>
+
+<h3>Team</h3>
+<p>A live DataGrid showing every expert on the team and their current status. Updates in real time as the workflow progresses.</p>
+<table>
+  <thead><tr><th>Column</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>Role</td><td>Expert's title</td></tr>
+    <tr><td>Status</td><td>Current lifecycle state (see below)</td></tr>
+    <tr><td>Specialty</td><td>Area of expertise</td></tr>
+  </tbody>
+</table>
+<p><strong>Status colors:</strong></p>
+<ul>
+  <li><span class="status-green">Green / bold</span> &mdash; <strong>Active:</strong> expert is currently working</li>
+  <li><span class="status-blue">Blue / bold</span> &mdash; <strong>Re-engaged:</strong> expert has been called back for another phase</li>
+  <li><span class="status-gray">Gray</span> &mdash; <strong>Released:</strong> expert's services are no longer needed for now</li>
+  <li>Normal &mdash; <strong>Standby:</strong> assembled and waiting</li>
+</ul>
+
+<h3>Console</h3>
+<p>A scrolling log of all system events, step transitions, expert status changes, and abbreviated AI response previews. Useful for monitoring workflow progress and diagnosing issues.</p>
+
+<h3>Code</h3>
+<p>A syntax-highlighted preview of the generated source code. Keywords are shown in blue, comments in green. The view updates after each code generation iteration in Step 5.</p>
+
+<h3>Exec Summary</h3>
+<p>The executive summary produced by the Technical Writer in Step 4. Written for a non-technical audience &mdash; covers business objective, target users, key capabilities, technology stack, and success criteria.</p>
+
+<h3>Roadmap</h3>
+<p>The phased development roadmap produced by the Project Manager in Step 3. Formatted in Markdown with numbered phases, each containing objectives, tasks, dependencies, security checkpoints, and Definition of Done criteria.</p>
+
+<h3>Design Doc</h3>
+<p>The Technical Design Document (TDD) produced by the Technical Writer in Step 4. Covers system architecture, component design, data models, API contracts, error handling strategy, security controls, testing approach, and deployment considerations.</p>
+
+<h3>Security</h3>
+<p>The security audit report produced by the Application Security Engineer in Step 5. Lists vulnerabilities found (OWASP category, severity, exploit scenario, remediation) or confirms <code>PASSED</code> with a security attestation if no significant issues were found.</p>
+
+<h3>User Guide</h3>
+<p>The end-user guide for the generated application, produced by the Technical Writer in Step 6. Covers installation, first-run configuration, feature walkthroughs, error resolution, and a troubleshooting FAQ.</p>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 8  ═══════════════════ -->
+<h2 id="s8">8. Running a Workflow &mdash; Step by Step</h2>
+
+<ol>
+  <li><strong>Enter your API key</strong> in the Anthropic API Key field. Click <strong>Show</strong> to verify it if needed.</li>
+  <li><strong>Enter a Project Name</strong> &mdash; keep it short, no spaces (e.g., <code>MyNewApp</code>).</li>
+  <li><strong>Describe your goal</strong> in the Project Goal box. Be as specific as possible.</li>
+  <li><strong>Select your language</strong> from the Development Language dropdown.</li>
+  <li><strong>Select your project type</strong> from the Project Type dropdown.</li>
+  <li><strong>Check any optional experts</strong> relevant to your domain.</li>
+  <li>Click <strong>Launch</strong>.</li>
+  <li>Watch the <strong>Team tab</strong> &mdash; experts will transition through Standby &rarr; Active &rarr; Released as each phase completes.</li>
+  <li>Watch the <strong>Console tab</strong> for live step-by-step progress.</li>
+  <li>When the progress bar reaches 100% and status shows &ldquo;Idle&rdquo;, all output tabs are populated.</li>
+  <li>Review each tab &mdash; <strong>Exec Summary</strong>, <strong>Roadmap</strong>, <strong>Design Doc</strong>, <strong>Security</strong>, <strong>User Guide</strong>, <strong>Code</strong>.</li>
+  <li>Click <strong>Save Code</strong> to export the source file, or <strong>Scaffold Project</strong> to create the full project structure.</li>
+</ol>
+
+<p>A typical workflow takes 3&ndash;8 minutes depending on project complexity and API response times.</p>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 9  ═══════════════════ -->
+<h2 id="s9">9. The Six-Step Workflow Explained</h2>
+
+<h3>Step 1 &mdash; Expert Assembly (no AI call)</h3>
+<p>The team is assembled based on your selections. Core experts are always included:</p>
+<ul>
+  <li><strong>Principal [Language] Engineer</strong> &mdash; code generation, architecture</li>
+  <li><strong>Senior UX/UI Architect</strong> &mdash; UI planning</li>
+  <li><strong>Application Security Engineer</strong> &mdash; vulnerability review</li>
+  <li><strong>Technical Project Manager</strong> &mdash; roadmap planning</li>
+  <li><strong>Senior Technical Writer</strong> &mdash; all documents</li>
+</ul>
+<p>Any checked optional experts are added. All experts appear in the Team tab with <strong>Standby</strong> status. A manifest listing every expert's role, specialty, and behavioral constraints is compiled and passed to every subsequent step.</p>
+
+<h3>Step 2 &mdash; UI Architecture (UX Architect active)</h3>
+<p>The UX/UI Architect designs the application's interface. Output covers component hierarchy, navigation flows, key screens, input management, error states, and accessibility. Result appears in the Roadmap tab as input context, and is referenced by code generation.</p>
+<p>The UX Architect is <strong>Released</strong> after this step.</p>
+
+<h3>Step 3 &mdash; Phased Roadmap (Project Manager active)</h3>
+<p>The Technical Project Manager produces a milestone roadmap using the expert manifest and UI design as inputs. Each phase names the responsible expert, lists deliverables and dependencies, and marks required security review checkpoints.</p>
+<p>The Project Manager is <strong>Released</strong> after this step.</p>
+
+<h3>Step 4 &mdash; Design Documents (Technical Writer active)</h3>
+<p>Two documents are produced sequentially:</p>
+<ol>
+  <li><strong>Executive Summary</strong> &mdash; high-level overview for stakeholders</li>
+  <li><strong>Technical Design Document</strong> &mdash; detailed architecture reference for developers</li>
+</ol>
+<p>Both are written using all prior outputs as context. The Technical Writer is <strong>Released</strong> after this step.</p>
+
+<h3>Step 5 &mdash; Code Generation + Security Loop (iterates up to 3 times)</h3>
+<p>This step alternates between two experts:</p>
+<p><strong>Round per iteration:</strong></p>
+<ol>
+  <li>The <strong>Principal Engineer</strong> (Active or Re-engaged) generates complete source code using the TDD and UI plan. Code appears in the Code tab with syntax highlighting.</li>
+  <li>The <strong>Security Engineer</strong> (Active or Re-engaged) reviews the code for OWASP Top 10 vulnerabilities, injection issues, buffer overflows, and authentication weaknesses.
+    <ul>
+      <li>If the report starts with <code>PASSED</code> &mdash; the loop exits. Both experts are Released.</li>
+      <li>If findings are reported &mdash; the Engineer is Re-engaged for a new iteration incorporating the fixes.</li>
+    </ul>
+  </li>
+</ol>
+<p>After 3 iterations without a PASSED result, the loop exits and the Security tab shows the outstanding findings for manual remediation.</p>
+
+<h3>Step 6 &mdash; User Guide (Technical Writer re-engaged)</h3>
+<p>The Technical Writer is brought back to produce a complete end-user guide for the generated application. They are Released again when done.</p>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 10  ═══════════════════ -->
+<h2 id="s10">10. Expert Lifecycle</h2>
+
+<p>Each expert moves through states in sequence. You can watch these transitions live in the Team tab.</p>
+
+<pre>Standby  →  Active  →  Released
+                ↑           ↓
+            Re-engaged  ←───┘  (when called back for a later phase)</pre>
+
+<table>
+  <thead><tr><th>State</th><th>Meaning</th><th>Tab Highlight</th></tr></thead>
+  <tbody>
+    <tr><td>Standby</td><td>Assembled, waiting for their phase</td><td>Normal</td></tr>
+    <tr><td>Active</td><td>Currently contributing to the workflow</td><td><span class="status-green">Green / bold</span></td></tr>
+    <tr><td>Released</td><td>Phase complete, services no longer needed</td><td><span class="status-gray">Gray</span></td></tr>
+    <tr><td>Re-engaged</td><td>Called back for a subsequent phase</td><td><span class="status-blue">Blue / bold</span></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Which expert is active at each step:</strong></p>
+<table>
+  <thead><tr><th>Step</th><th>Expert</th></tr></thead>
+  <tbody>
+    <tr><td>2 &mdash; UI Design</td><td>UX/UI Architect</td></tr>
+    <tr><td>3 &mdash; Roadmap</td><td>Technical Project Manager</td></tr>
+    <tr><td>4 &mdash; Documents</td><td>Technical Writer</td></tr>
+    <tr><td>5a &mdash; Code Generation</td><td>Principal Engineer</td></tr>
+    <tr><td>5b &mdash; Security Review</td><td>Security Engineer</td></tr>
+    <tr><td>5 (loop) &mdash; Fix iteration</td><td>Principal Engineer (Re-engaged)</td></tr>
+    <tr><td>6 &mdash; User Guide</td><td>Technical Writer (Re-engaged)</td></tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 11  ═══════════════════ -->
+<h2 id="s11">11. Saving Your Work</h2>
+
+<h3>Save Code</h3>
+<p>Click <strong>Save Code</strong> after a workflow completes. A Save File dialog appears, pre-filled with:</p>
+<ul>
+  <li><strong>File name:</strong> your Project Name (or <code>GeneratedCode</code> if none was entered)</li>
+  <li><strong>File type:</strong> the correct extension for your selected language</li>
+</ul>
+<p>The file is saved as UTF-8 text.</p>
+
+<h3>Scaffold Project</h3>
+<p>Click <strong>Scaffold Project</strong> to create a complete directory structure. A folder browser appears &mdash; select the <strong>parent</strong> folder. The scaffold creates a subdirectory named after your Project Name.</p>
+<p>See <a href="#s12">Section 12</a> for the full directory layout.</p>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 12  ═══════════════════ -->
+<h2 id="s12">12. Scaffold Project and AI Config Files</h2>
+
+<p>Scaffold creates the following structure (example: Project Name = <code>InvoiceProcessor</code>):</p>
+
+<pre>InvoiceProcessor/
+│
+├── README.md                    ← Executive Summary
+├── CLAUDE.md                    ← Claude Code instructions (auto-loaded)
+├── AI_TEAM_SETUP.md             ← Universal AI system prompt (paste into any chat)
+├── ai-team-context.json         ← Machine-readable team context
+├── .gitignore                   ← Language-appropriate ignore rules
+│
+├── .github/
+│   └── copilot-instructions.md  ← GitHub Copilot workspace instructions
+│
+├── src/
+│   ├── Main.cs                  ← Generated source code
+│   └── InvoiceProcessor.csproj  ← Project file (C# only)
+│
+└── docs/
+    ├── TDD.md                   ← Technical Design Document
+    ├── Roadmap.md               ← Phased development roadmap
+    ├── UserGuide.md             ← End-user guide
+    └── SecurityReport.md        ← Security audit findings</pre>
+
+<blockquote>
+  <p>Documents are only written if content was generated. If a workflow step was cancelled early, the corresponding file will be absent.</p>
+</blockquote>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 13  ═══════════════════ -->
+<h2 id="s13">13. Using AI Config Files in Other Tools</h2>
+
+<p>The scaffold generates four files that make your professional team context permanent and portable.</p>
+
+<h3>CLAUDE.md &mdash; Claude Code</h3>
+<p>Claude Code automatically reads <code>CLAUDE.md</code> from the project root the moment you open the project in any Claude Code session. No action required &mdash; the full team context (roles, constraints, architecture decisions) is injected automatically.</p>
+<p><strong>What it provides:</strong></p>
+<ul>
+  <li>Team roster with roles and behavioral constraints</li>
+  <li>Project brief (name, goal, language, type)</li>
+  <li>Executive summary</li>
+  <li>Instructions for Claude to apply expert constraints to all code changes</li>
+</ul>
+
+<h3>.github/copilot-instructions.md &mdash; GitHub Copilot and VS Enterprise</h3>
+<p>GitHub Copilot reads <code>.github/copilot-instructions.md</code> as workspace-level instructions for every suggestion it makes in that repository. In Visual Studio with Copilot enabled, this applies automatically.</p>
+<p><strong>What it provides:</strong></p>
+<ul>
+  <li>Project context and language standards</li>
+  <li>Per-expert behavioral constraints for code generation</li>
+  <li>Pointer to key documents (TDD, Roadmap, SecurityReport)</li>
+</ul>
+<p><strong>To activate in Visual Studio:</strong></p>
+<ol>
+  <li>Ensure GitHub Copilot extension is installed and signed in</li>
+  <li>Open the project folder (the one containing <code>.github/</code>)</li>
+  <li>Copilot will pick up the instructions file automatically</li>
+</ol>
+
+<h3>AI_TEAM_SETUP.md &mdash; Universal (ChatGPT, Gemini, Claude.ai, any chat AI)</h3>
+<p>This file contains a complete system prompt that establishes the professional team context in any AI chat interface.</p>
+<p><strong>To use with ChatGPT:</strong></p>
+<ol>
+  <li>Open <code>AI_TEAM_SETUP.md</code> in a text editor</li>
+  <li>Copy the entire content (excluding the HTML comment at the top)</li>
+  <li>In ChatGPT, go to <strong>Settings &rarr; Personalization &rarr; Custom Instructions</strong> and paste it &mdash; OR paste it as the first message in a new conversation</li>
+  <li>The AI will respond as the named team with correct role identification</li>
+</ol>
+<p><strong>To use with Google Gemini:</strong></p>
+<ol>
+  <li>Copy the content of <code>AI_TEAM_SETUP.md</code></li>
+  <li>Paste it as a <strong>System Instructions</strong> block (Gemini Advanced) or as the first message</li>
+  <li>The team context is immediately active</li>
+</ol>
+<p><strong>To use with Claude.ai (browser):</strong></p>
+<ol>
+  <li>Create a new Project at claude.ai/projects</li>
+  <li>Paste the <code>AI_TEAM_SETUP.md</code> content into the <strong>Project Instructions</strong> field</li>
+  <li>Every conversation in that project inherits the team context</li>
+</ol>
+<p><strong>What it provides:</strong></p>
+<ul>
+  <li>Project brief table</li>
+  <li>Full expert roster with specialties and behavioral constraints</li>
+  <li>Executive summary and TDD summary</li>
+  <li>Interaction protocol (experts identify themselves by role in responses)</li>
+</ul>
+
+<h3>ai-team-context.json &mdash; Machine-readable</h3>
+<p>A structured JSON file consumed by IDE extensions, build scripts, CI pipelines, or any custom tooling that needs to read project and team metadata programmatically.</p>
+<pre>{
+  "schema": "myagentbuilder/team-context/1.0",
+  "project": { "name": "...", "goal": "...", "language": "...", "type": "..." },
+  "team": [ { "role": "...", "specialty": "...", "constraint": "...", "status": "..." } ],
+  "documents": { "technicalDesign": "docs/TDD.md", ... },
+  "aiConfigs": { "claudeCode": "CLAUDE.md", ... }
+}</pre>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 14  ═══════════════════ -->
+<h2 id="s14">14. Tips for Better Results</h2>
+
+<h3>Writing a Strong Project Goal</h3>
+<p>The Project Goal is the single most important input. It drives every AI call in the workflow. Follow these principles:</p>
+<ul>
+  <li><strong>Name the users.</strong> &ldquo;Warehouse staff&rdquo; is better than &ldquo;users.&rdquo;</li>
+  <li><strong>Name the data.</strong> &ldquo;X12 850 purchase orders&rdquo; is better than &ldquo;orders.&rdquo;</li>
+  <li><strong>Name the integrations.</strong> &ldquo;Reads from a SQL Server database&rdquo; tells the engineer what to connect to.</li>
+  <li><strong>Name the constraints.</strong> &ldquo;Must run offline&rdquo; or &ldquo;must support 10,000 records per minute&rdquo; changes the architecture.</li>
+  <li><strong>Name the outputs.</strong> &ldquo;Exports to PDF and sends via SMTP&rdquo; prevents the engineer from inventing exports you don&rsquo;t need.</li>
+</ul>
+
+<h3>Choosing Optional Experts Wisely</h3>
+<p>More experts means more context injected into every prompt, which increases token usage and response time. Only check experts whose domain is genuinely in scope:</p>
+<ul>
+  <li>Working with trading partners and interchange files &rarr; EDI + SEF</li>
+  <li>Using the BOTS Python engine specifically &rarr; BOTS</li>
+  <li>Formal QA process or handoff to a test team &rarr; QA Analyst</li>
+  <li>Deploying to a server or container &rarr; DevOps</li>
+  <li>Persistent data storage is a significant part of the design &rarr; Database Architect</li>
+</ul>
+
+<h3>Reviewing Before Scaffolding</h3>
+<p>Before clicking Scaffold Project, review at minimum:</p>
+<ol>
+  <li><strong>Security tab</strong> &mdash; if findings are listed (not PASSED), decide whether to address them manually or re-run</li>
+  <li><strong>Design Doc tab</strong> &mdash; verify the architecture aligns with your intent</li>
+  <li><strong>Roadmap tab</strong> &mdash; confirm phases match your actual project plan</li>
+</ol>
+
+<h3>Re-running the Workflow</h3>
+<p>Each Launch clears all output tabs and the Team roster and starts fresh. You can adjust the goal and re-run as many times as needed. Only the last run&rsquo;s state is retained.</p>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 15  ═══════════════════ -->
+<h2 id="s15">15. Keyboard Shortcuts</h2>
+
+<table>
+  <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><code>Alt+L</code></td><td>Launch workflow</td></tr>
+    <tr><td><code>Alt+C</code></td><td>Cancel running workflow</td></tr>
+  </tbody>
+</table>
+
+<p>Standard Windows controls apply throughout: <code>Tab</code> to move between fields, <code>Space</code> to toggle checkboxes, arrow keys to select dropdown items.</p>
+
+<hr/>
+
+<!-- ═══════════════════  SECTION 16  ═══════════════════ -->
+<h2 id="s16">16. Troubleshooting</h2>
+
+<h3>&ldquo;Please enter your Anthropic API key before launching.&rdquo;</h3>
+<p>The API Key field is empty or contains only whitespace. Paste your <code>sk-ant-...</code> key from console.anthropic.com.</p>
+
+<h3>API error 401 in the Console tab</h3>
+<p>Your API key is invalid or has been revoked. Generate a new key at console.anthropic.com &rarr; API Keys.</p>
+
+<h3>API error 429 in the Console tab</h3>
+<p>You have hit your Anthropic rate limit. Wait a minute and re-launch, or check your usage limits at console.anthropic.com &rarr; Usage.</p>
+
+<h3>API error 500 or connection timeout</h3>
+<p>Anthropic API is temporarily unavailable, or your network is blocking outbound HTTPS to <code>api.anthropic.com</code>. Retry after a few minutes. If behind a corporate proxy, configure the proxy in Windows network settings.</p>
+
+<h3>Workflow completes but tabs are empty</h3>
+<p>This can happen if the API key was valid but responses contained error messages rather than content. Check the Console tab for <code>[ERROR]</code> lines showing what each agent returned.</p>
+
+<h3>Scaffold Project creates empty doc files</h3>
+<p>A workflow step was cancelled or the AI returned an empty response for that step. Re-run the full workflow without cancelling, then scaffold again.</p>
+
+<h3>The Scaffold Project button is not visible</h3>
+<p>The left panel is inside a ScrollViewer. If your window is short, scroll down in the left panel &mdash; the button row (Save Code / Scaffold Project) is below the progress bar, below the Launch/Cancel buttons. Resize the window taller to see all controls without scrolling.</p>
+
+<h3>Pre-filling the key from an environment variable</h3>
+<p>To avoid pasting your API key each session, set it as a Windows user environment variable:</p>
+<pre>[System.Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "sk-ant-YOUR-KEY", "User")</pre>
+<p>Then restart Visual Studio. The app can be updated to read this automatically on startup &mdash; ask your developer to add the following line to <code>MainWindow()</code>:</p>
+<pre>PbApiKey.Password = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY") ?? string.Empty;</pre>
+
+<h3>Build error: &ldquo;The type or namespace name 'AgentFramework' could not be found&rdquo;</h3>
+<p>Ensure the file <code>Microsoft\AgentFramework\AgentClient.cs</code> is present in the project directory and included in the <code>.csproj</code>. It is not a NuGet package &mdash; it is a local source file.</p>
+
+<h3>Generated code contains placeholder comments or TODO stubs</h3>
+<p>The code engineer prompt explicitly instructs the AI to produce complete code. If stubs appear, the goal description may be too vague for the AI to know what to generate. Add more specifics to the Project Goal and re-run.</p>
+
+<hr/>
+
+<div class="doc-footer">
+  <p>MyAgentBuilder &mdash; AI Development Team &nbsp;&bull;&nbsp; User Guide v1.0 &nbsp;&bull;&nbsp; Generated 2026-06-16</p>
+</div>
+
+</body>
+</html>
